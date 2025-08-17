@@ -1,0 +1,28 @@
+version: v1
+rules:
+  - id: hello-world-not-secure-enough
+    pattern: console.log("Hello World")
+    message: "Plain Hello World detected! Needs 47 layers of security"
+    severity: ERROR
+    languages: [javascript]
+    
+  - id: missing-compliance
+    patterns:
+      - pattern: console.log(...)
+      - pattern-not-inside: |
+          // Compliance: ...
+          ...
+    message: "Hello World without compliance documentation"
+    severity: WARNING
+    languages: [javascript]
+  
+  - id: recursive-ai-review-depth
+    pattern: reviewDepth = $DEPTH
+    pattern-where:
+      metavariable-comparison:
+        metavariable: $DEPTH
+        comparison: 
+        value: 5
+    message: "AI needs at least 5 recursive reviews"
+    severity: WARNING
+    languages: [javascript]
